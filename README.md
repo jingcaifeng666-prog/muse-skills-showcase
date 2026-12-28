@@ -1,65 +1,246 @@
-# LiveContainer 模块源清单（2026-12-28 实测）
+# 🔥 我给 AI 助手装了 5218 个技能，它现在啥都会
 
-## 先说清格式（查的官方/插件文档，不是猜的）
+[![技能总数](https://img.shields.io/badge/技能-5218个-ff4d4f?style=for-the-badge)](skills.json)
+[![分类](https://img.shields.io/badge/分类-11类-1677ff?style=for-the-badge)](#一眼看全11-类技能)
+[![安装](https://img.shields.io/badge/一键安装-复制提示词-52c41a?style=for-the-badge)](INSTALL-PROMPT.md)
+[![更新](https://img.shields.io/badge/更新-2026--12--14-722ed1?style=for-the-badge)](#)
 
-- **LiveContainer 官方本体没有「模块 JSON 源」这种格式。** 官方「源」只吃 AltStore 格式 JSON（应用源，`name` + `apps[]`，每条含 `bundleIdentifier`、`versions[].downloadURL` 等），也支持 `livecontainer://source?url=<源地址>` 深链加源。官方模块（Tweaks）是手动导入 `.dylib` / `.deb` / `.framework` 文件到模块页，再点签名。
-- **一键导入模块是宿主增强插件的功能**（截图里那个「管理 / JSON 软件源 / GitHub 仓库 / 复制源列表 / 导入源」界面就是这类插件，如 LCAppUpdater、LC三合一）。以 LCAppUpdater 官方 README 为准：
-  - 添加源：多行文本框，**一行一个 JSON 源 URL 或一个 GitHub 仓库**，可批量粘贴导入，自动校验去重。
-  - GitHub 仓库统一入口：填 `owner/repo`（或 `https://github.com/owner/repo`、或其 `/releases` 地址），按 Release 资产自动分流——`.ipa` 资产变成应用源，**`.dylib` / `.deb` 资产直接导入为模块**，两者都有会让你选。
-  - 模块页也可走「模块 → + → 从 GitHub 仓库导入」。
-  - 每个模块的更新源可绑 GitHub 仓库（可指定资产名）、`.dylib` 直链或 `.deb` 直链。
-- 所以**模块一键导入清单 = Release 里带 .dylib/.deb 的 GitHub 仓库清单**，就是同目录 `modules.txt`（每行一个 `owner/repo`，整段复制粘贴导入）。`github-repos.txt` 是同样的仓库写成完整 URL 版（后面附了应用类仓库）。`sources.txt` 是普通 IPA 的 JSON 软件源（次要，附带）。
+> **别再问 AI 能干啥了。** 做视频、写文案、搞设计、写代码、做营销、查资料、办杂事、盯私信、整理记忆——这份清单把我给 Muse 装的 **5218 个技能**全部公开：分好类、讲清作用、标明来源。
+>
+> **想同款？直接拉到文末下载 [`INSTALL-PROMPT.md`](INSTALL-PROMPT.md)，整份复制发给你的 Muse，它就会照着逐类安装。** 一个助手，顶一个团队。
 
-## 模块仓库（14 个，2026-12-28 逐个实测最新 Release 带 .dylib/.deb）
+## ⚡ 30 秒看懂
 
-| 仓库 | 是什么 | 实测最新版 / 资产 |
-|---|---|---|
-| RainHuih/LCAppUpdater | 源管理+更新（截图那套界面同类） | v2.0.1，LCAppUpdater.dylib |
-| boshao1996/LC-SanHeYi | 三合一：悬浮坞+源管理+桌面主题 | v3.5，LC-SanHeYi_v3.5.dylib |
-| boshao1996/LC-iOSNative | iOS 原生桌面插件 | v1.4，LC-iOSNative_v1.4.dylib |
-| 123huaiyy/LCModHub | 悬浮 Mod 工坊 | v1.6.3，LCModHub.dylib |
-| 123huaiyy/LCAnimeTheme | 二次元主题 | v1.4.4，LCAnimeTheme.dylib |
-| 123huaiyy/LCQuickSwitcher | 双指双击快速切换悬浮球 | v1.1.0，LCQuickSwitcher.dylib |
-| HHYWYH/LC-Source-Browser | 源浏览器（同时有 IPA 和 dylib，导入时会让你选，选 dylib） | v1.17.0，LCSourcesPlugin.dylib/.ipa |
-| asac123/lc-update-module | 更新模组框架 | v1.0.0，LCTweakTemplate.dylib |
-| dompling/LC-SS-widget-export | 悬浮菜单（另有 SideStoreTranslator） | 1.0.49，LCFloatingMenu.dylib |
-| oilycn/LCSwitcher | 应用切换 | v1.3.6，LCSwitcher.dylib + .deb |
-| Kan9e/LCGridLayout | 网格布局 | v0.0.6，LCGridLayout_v0.0.6.dylib |
-| tqmane/gunshot | 应用插件 | v0.3.1，GunshotJailed.dylib + deb |
-| fkun1754/livecontainer-live3d | 裸眼 3D | v1.0.2，Live3D.dylib |
-| Tsuuko/iOS-App-Dylib-Patches | 应用 dylib 补丁合集 | build 版，多个 .dylib |
+- 🎬 **视频一条龙**：拆爆款、复刻、卡点剪辑、配音克隆、4K 增清
+- ✍️ **文案去 AI 味**：Humanizer v5.0.0，写完过一遍像人写的
+- 🎨 **设计不翻车**：better-ui + 谷歌设计工作流，网页空间精致耐看
+- 💻 **代码与自动化**：1177 个开发技能 + 947 个数据与 AI 技能
+- 📥 **抄作业零门槛**：一个文件复制给 Muse，5218 个逐类装好并汇报
 
-### 冲突警告（别一股脑全装）
+## 📑 目录
 
-- LC三合一已经合并了 LCAppUpdater + 悬浮菜单 + LCAnimeTheme，**和这三个独立版同时装会类名/Hook 冲突、LiveContainer 一启动就闪退**（作者 README 明说）。三合一、LCAppUpdater、LC-iOSNative 这类宿主增强**只选一套**。
-- 宿主类模块要开开发者模式「注入到 LiveContainer 自身 / 向 LiveContainer 加载模块」，导入后点签名、完全退出重开才生效。装坏了打不开 LiveContainer 时，用文件 App 删/改名容器 `Documents/Tweaks/` 里出问题的 dylib。
-- 全局模块只有一个条目时可能被跳过加载，保留至少两个条目。
+- [先说清：Muse 是什么？技能又是什么？](#先说清muse-是什么技能又是什么)
+- [这 5218 个技能是怎么来的？](#这-5218-个技能是怎么来的)
+- [一眼看全：11 类技能](#一眼看全11-类技能)
+- [🏆 热门 / 高频技能榜](#-热门--高频技能榜实际天天在用的)
+- [🗂️ 11 类逐类讲清](#️-11-类逐类讲清来源作用代表技能实用场景)
+- [来源说明](#来源说明不编造标清楚)
+- [📥 下载安装](#-下载安装一个文件复制给-muse-就装)
 
-### zip 形态模块（没放进一键清单，手动导入）
+---
 
-最新 Release 只有 zip、没有裸 .dylib/.deb，插件自动识别不保证，下载解压后手动导入模块页：
+## 先说清：Muse 是什么？技能又是什么？
 
-- Lemon-2333/DuoAdapter（v116，折叠屏适配）
-- Lemon-2333/HongguoAdapter（v36）
-- GreenglassT/Graft（v2.8.1）
+**Muse** 是 Meta 的个人 AI 助手。它不只是聊天：它有自己的电脑（虚拟机）、浏览器、文件和记忆，能查资料、写文件、做网页和空间、跑后台任务、盯消息、剪视频、做图，干完把成品交到你手里。
 
-## JSON 软件源（33 个，次要附带，2026-12-28 逐个实测为 AltStore 格式 JSON）
+**技能（Skill）** 是给 Muse 装的「专业手册」。每个技能是一个文件夹，核心是一份 `SKILL.md`，写清：什么场景触发、按什么步骤做、有哪些讲究和禁区。装上之后，Muse 遇到对应任务会自动按这套打法干，不用你每次重新教。
 
-`sources.txt` 每行一个，可整段复制到添加源多行框批量导入。实测应用数：
+打个比方：Muse 本身是个聪明能干的新人，技能就是给他配的 5218 本岗位手册——剪辑手册、设计手册、文案手册、代码手册……手册越多，他上手越快、干得越专业。
 
-- 官方/开发者源：AltStore 官方 6、UTM 2、Provenance 4、iSH 1、Dolphin(OatmealDome) 2、StikDebug 1、Kernarium 1、LiveContainer Nightly 1、Camlo 1、AirCard Next 1、Coda 1、两仪 Twoyi 1、SideStore 社区 23、AltGallery 147、Kevin/KB01111 55。
-- 中文聚合源：小王全量 3629 / 工具 2761 / 游戏 187 / 影音 384 / 其他 297（你手机里已有这 13 个里的这批）、Tony 源 153、thunderfireCN 影音娱乐 3 / 阅读听书 2 / 实用工具 5。
-- 社区/改版源：Quantum 38、Quantum++ 35、CyPwn 210、AppTesters 11098、Omni 116、IPALibrary 834、RandomBlock 8、Burrito 7、DriftyWinds 10。
+## 这 5218 个技能是怎么来的？
 
-### 验证失败剔除的（没进清单）
+不是一天装完的，是日常一点点攒的：
 
-- Flycast 官方源 `flyinghead.github.io/flycast-builds/altstore.json`：404，已失效。
-- Starfiles `repo.starfiles.co/public?gbox`：返回的不是 JSON。
-- Tony 源 jsdelivr 地址连不上，已换 raw 地址（实测 153 个应用）进清单。
-- AppTesters 的 `repo.apptesters.org` 连不上，已换 `repository.apptesters.org`（实测 11098 个）进清单。
+1. **批量技能库**：从社区技能合集里整批拉取适配手机/云端使用的技能，这是大头，几千个。
+2. **点名安装**：看到好用的开源项目就单独装，比如 Humanizer（去 AI 味）、video-code-studio（视频代码工作室）、AutoClip（自动切片）。
+3. **本地改编**：有些技能按自己的习惯改过，比如 better-ui 是本地改编合并版（better-ui + better-motion），google-design-workflow 是把谷歌 11 项设计资源核实后自建的总入口。
+4. **业务专用**：为实际业务写的，比如抖音私信监控（官号/小助理号双号回复规则）、微信桥维护、空间巡检。
 
-## 风险提示
+装的原则：**能核实来源的标来源，核实不了的标「未知」不编造；不删已有技能；不填任何 Key；带脚本的先过风险检查。** 后台技能有新版会同步更新（比如 Humanizer 已从 v4.0.0 更新到 v5.0.0）。
 
-- 聚合源（小王、AppTesters、CyPwn、Quantum 等）里多是砸壳/改版包，可能被加料：**只登小号，别用主力微信/QQ/银行账号登来历不明的包**，装前看包名和版本。
-- 模块 dylib 是注入宿主/应用的代码，权限比普通 App 大，只装上面这种有公开仓库、Release 资产可核对的；来历不明的 dylib 不要装。
-- GitHub 仓库源未配 Token 时每小时限 60 次 API（你截图里也提示了），仓库加多了刷新会撞限流，要么配只读 Token，要么分批加。
+## 一眼看全：11 类技能
+
+| 分类 | 数量 | 一句话 | 详细清单 |
+|---|---:|---|---|
+| 开发与工程 | 1177 | 写代码、做游戏、搭系统 | [查看](categories/开发与工程.md) |
+| 设计与UI | 1147 | 网页、界面、品牌、动效 | [查看](categories/设计与UI.md) |
+| 数据与AI | 947 | 智能体、数据、自动化、记忆 | [查看](categories/数据与AI.md) |
+| 其他工具 | 763 | 杂项工具、效率小件 | [查看](categories/其他工具.md) |
+| 视频与媒体 | 351 | 剪辑、复刻、配音、生成 | [查看](categories/视频与媒体.md) |
+| 文案与写作 | 330 | 文案、文章、去 AI 味 | [查看](categories/文案与写作.md) |
+| 办公与效率 | 208 | 文档、表格、流程自动化 | [查看](categories/办公与效率.md) |
+| 营销与商业 | 126 | 广告、获客、增长 | [查看](categories/营销与商业.md) |
+| 安全与系统 | 86 | 安全审计、系统运维 | [查看](categories/安全与系统.md) |
+| 生活与健康 | 45 | 生活服务、健康 | [查看](categories/生活与健康.md) |
+| 金融与法务 | 38 | 财务、合同、法务 | [查看](categories/金融与法务.md) |
+| **合计** | **5218** | | [skills.json 全量数据](skills.json) |
+
+---
+
+## 🏆 热门 / 高频技能榜（实际天天在用的）
+
+5218 个里真正高频的就这些。按实际使用频次排，想抄作业先装这一榜：
+
+### 1. Humanizer —— 写文案先过它，去 AI 味
+- **作用**：把 AI 写的东西改得像人写的。去掉套话、空话、机械排比和「综上所述」式收尾，保留原意和信息量。
+- **来源**：开源项目 [blader/humanizer](https://github.com/blader/humanizer)，当前 v5.0.0。
+- **场景**：抖音文案、标题、公众号、任何要发出去的文字，写完过一遍再发。
+
+### 2. video-code-studio —— 视频代码工作室，662 个视频技能
+- **作用**：三条线：①逆向反推——给一条参考视频，拆成分镜和提示词；②技能选型——662 个视频技能真目录检索；③纯代码出片——不用素材、代码生成动画视频。
+- **来源**：[zhenbai123/GPT-code-video-skills](https://github.com/zhenbai123/GPT-code-video-skills)。
+- **场景**：复刻爆款视频、拆解参考片、做代码动画。配套建了「视频拆解助手」空间，上传视频就能下单拆解。
+
+### 3. better-ui —— 做网页/空间的颜值底线
+- **作用**：圆角、阴影、按钮缩放、动效时长、错峰入场等细节规范，让界面精致不粗糙。
+- **来源**：本地改编合并版（better-ui + better-motion），定过不按上游重装。
+- **场景**：所有空间、网页、界面默认遵循它；和谷歌设计工作流冲突时以它为准。
+
+### 4. google-design-workflow —— 谷歌设计工作流总入口
+- **作用**：制作网页/图片/视频优先调用：先查品牌 DESIGN.md → 选模板 → 定动效 → 过无障碍（a11y）检查 → 套生图/视频提示词模板。含 gemini-frontend-design、extract-design-md、enhance-prompt、modern-web-guidance、a11y-debugging、design-md 一套。
+- **来源**：核实谷歌官方 11 项设计资源后自建，知识库本地入库。
+- **场景**：做空间、做海报、做品牌视觉。
+
+### 5. min-skill 8 件套 —— 免费模型 + 视频翻拍
+- **作用**：copy-kakasi（逐镜复刻 MV）、video-remake（视频翻拍换世界观/画风）、digital-human-koubo（文章转数字人口播视频）、explain-video（讲解视频）、hdr-video（SDR 转 HDR）、handwriting-stand-up（手写动画）、wechat-publish-template（公众号排版）、freetoken-bots（免费模型雷达+零成本路由）。
+- **来源**：[limin112/min-skill](https://github.com/limin112/min-skill)。
+- **场景**：批量小活、初稿、能机械核对的任务交给免费模型跑，省主力额度；视频复刻翻拍。
+
+### 6. muse-video-prompt-skill + 205 条提示词模板 —— AI 视频提示词
+- **作用**：人物/道具/场景/光线/机位/分镜/风格/音频/参数/负面词全套模板；分镜 0.3 秒拆、卡拍；舞蹈加 BPM 重拍锁；自拍 POV 要手机质感禁 HDR 精修；系列片参考图锁角色。
+- **来源**：apimodels/muse-video-prompts（205 条）+ muse-video-prompt-skill。
+- **场景**：生成 AI 视频、复刻爆款、舞蹈卡点。
+
+### 7. 抖音私信监控（douyin_dm_browser_monitoring）—— 双号盯私信
+- **作用**：官号只发统一回复、小助理号发五句模板，绝不混；只看新消息不回溯；点不开靠列表预览；联系方式能认出才收集。
+- **来源**：业务自建，按真实运营规则沉淀。
+- **场景**：实体店抖音获客，私信不漏单。
+
+### 8. muse-active-learning —— 卡住时的自救手册
+- **作用**：任务卡住、输出对不上、快要说「做不了」时触发：先查本地方法库，再查外部资料，找到办法先确认再动手，不轻易降标准。
+- **来源**：社区技能，写入工作规矩长期生效。
+- **场景**：所有难活、卡点活。
+
+### 9. memory-curator —— 整理长期记忆
+- **作用**：把杂乱记忆统一成「时间戳+信息」格式，分类归档、维护路由表，清理过时重复。
+- **来源**：[Rick-newbit/memory-curator](https://github.com/Rick-newbit/memory-curator)。
+- **场景**：助手越用越懂你，靠记忆不靠猜。
+
+### 10. AutoClip / muse-video-skill / voice-clone-tts —— 视频三件套
+- **AutoClip**：自动切片，长视频切短视频。来源 zhouxiaoka/autoclip。
+- **muse-video-skill**：视频策划、脚本、分镜、美术方向。
+- **voice-clone-tts**：声音克隆+配音（MiniMax 接口，需自备 Key，只装不配置）。
+- **场景**：短视频生产全链路。
+
+---
+
+## 🗂️ 11 类逐类讲清：来源、作用、代表技能、实用场景
+
+### 1. 开发与工程（1177 个）
+- **来源**：社区技能合集批量拉取为主，少量点名安装（如 freetoken-bots）。
+- **作用**：写代码、改代码、做游戏（2D/3D）、搭后端、做自动化、代码审查、测试调试。
+- **代表技能**：`2d-games`、`3d-games`、`actix-web`、`agentflow`、`freetoken-bots`（免费模型路由）。
+- **场景举例**：「帮我做个小游戏」「这个报错怎么修」「把这个脚本改成自动跑」。
+
+### 2. 设计与UI（1147 个）
+- **来源**：社区合集 + 谷歌设计资源核实入库 + 本地改编（better-ui）。
+- **作用**：网页界面、品牌视觉、图标、动效、无障碍、设计系统。
+- **代表技能**：`better-ui`、`google-design-workflow`、`a11y-debugging`、`3d-designer`、`accessible-ui`。
+- **场景举例**：「做个空间/网页，要精致」「图标美化一下」「检查无障碍问题」。
+
+### 3. 数据与AI（947 个）
+- **来源**：社区合集 + 点名安装（memory-curator、muse-active-learning 等）。
+- **作用**：智能体编排、数据分析、自动化流程、记忆整理、模型调用。
+- **代表技能**：`memory-curator`、`muse-active-learning`、`agent-creator`、`agent-evaluation`。
+- **场景举例**：「整理一下记忆」「批量跑这批小活」「搭个自动巡检」。
+
+### 4. 其他工具（763 个）
+- **来源**：社区合集批量拉取。
+- **作用**：杂项效率工具、格式转换、信息查询、日常小件。
+- **代表技能**：`1password`、`apple-reminders`、`article-illustrations`。
+- **场景举例**：各种「顺手帮我处理一下」的小事。
+
+### 5. 视频与媒体（351 个）
+- **来源**：点名安装占比最高：video-code-studio、AutoClip、muse-video-prompt-skill、min-skill 视频件等。
+- **作用**：视频拆解复刻、剪辑卡点、配音克隆、AI 生成、增清超分、数字人口播。
+- **代表技能**：`video-code-studio`、`autoclip`、`muse-video-prompt-skill`、`digital-human-koubo`、`hdr-video`、`voice-clone-tts`。
+- **场景举例**：「拆解这条爆款视频」「照着原片复刻」「剪个卡点版」「增清到 4K」。
+
+### 6. 文案与写作（330 个）
+- **来源**：点名安装 Humanizer + 社区合集。
+- **作用**：文案、标题、文章、SEO、去 AI 味、公众号排版。
+- **代表技能**：`humanizer`、`ai-seo`、`ad-creative`、`wechat-publish-template`。
+- **场景举例**：「写条抖音文案」「标题起得抓人点」「这段话改得像人写的」。
+
+### 7. 办公与效率（208 个）
+- **来源**：社区合集批量拉取。
+- **作用**：文档、表格、幻灯片、流程自动化、项目管理对接。
+- **代表技能**：`ai-slides`、`airtable-automation`、`asana-automation`、`apple-notes`。
+- **场景举例**：「做个汇报 PPT」「表格整理一下」「流程自动化」。
+
+### 8. 营销与商业（126 个）
+- **来源**：社区合集批量拉取。
+- **作用**：广告投放、获客、竞品分析、增长实验、邮件营销。
+- **代表技能**：`account-based-marketing`、`boring-marketing-meta-ads`、`boring-marketing-google-ads-tracking`。
+- **场景举例**：「分析竞品」「广告怎么投」「获客话术」。
+
+### 9. 安全与系统（86 个）
+- **来源**：社区合集批量拉取。
+- **作用**：安全审计、系统运维、权限管理、风险排查。
+- **代表技能**：`aws-security-audit`、`auth-system-setup`、`bash-linux`。
+- **场景举例**：「查一下安全风险」「系统巡检优化」。
+
+### 10. 生活与健康（45 个）
+- **来源**：社区合集 + 国内生活服务包。
+- **作用**：生活服务、健康记录、日常查询。
+- **代表技能**：国内生活类技能包（cn-life 系列）。
+- **场景举例**：查生活信息、健康相关整理。
+
+### 11. 金融与法务（38 个）
+- **来源**：社区合集批量拉取。
+- **作用**：财务模型、合同审查、法务模板、预算规划。
+- **代表技能**：`contract-review`、`employment-contract-templates`、`defi-protocol-templates`。
+- **场景举例**：「看一下这份合同」「做个财务模型」。
+
+> 每类的完整名单（名称+作用+来源）点上面表格的「查看」，或直接看 [`skills.json`](skills.json) 全量数据。
+
+---
+
+## 来源说明（不编造，标清楚）
+
+- 本仓库**只发布清单文档**（名称、作用、来源），不上传技能源码本身，避免版权与体积问题。
+- 作用取自各技能 `SKILL.md` 的 description 原文整理。
+- 来源能从技能目录内 README/LICENSE 确认的已标注 GitHub 仓库；**5218 个里只有 24 个能确认来源**，其余标「未知」——不猜、不编、不拿同名不同物的凑数。
+- 热门榜里点名安装的技能来源都写在各自条目下，可去原仓库核实。
+- 本地改编/自建的（better-ui、google-design-workflow、抖音私信监控）明确标注，不冒充上游原版。
+
+## 仓库里有什么
+
+| 文件 | 内容 |
+|---|---|
+| `README.md` | 就是你正在看的这篇：总览、热门榜、11 类详解 |
+| [`INSTALL-PROMPT.md`](INSTALL-PROMPT.md) | **安装总文件**：复制给 Muse 就能照着装全部 5218 个 |
+| [`categories/`](categories/) | 11 个分类清单，每类一个文件，逐个技能列名称/作用/来源 |
+| [`skills.json`](skills.json) | 全量结构化数据，方便程序处理 |
+
+---
+
+## 📥 下载安装：一个文件，复制给 Muse 就装
+
+**下载这个文件：[`INSTALL-PROMPT.md`](https://github.com/jingcaifeng666-prog/muse-skills-showcase/blob/main/INSTALL-PROMPT.md)**
+
+用法三步：
+
+1. **下载**：点上面链接打开文件，点右上角下载按钮（或直接复制全文）。
+2. **复制给 Muse**：把文件整份内容复制，发给你的 Muse。
+3. **它照着装**：文件里已经写好总提示词和 11 类完整名单，Muse 会逐类安装、一类一核对，装完汇报每类装了几个、跳过几个、缺几个、为什么缺。
+
+安装规则已写死在文件里，不用你操心：
+
+- 逐类装、逐类核对，不一口气全装完才汇报；只想装某一类，告诉它类名即可。
+- 有 GitHub 来源的去原仓库拉最新版；来源未知的按名精确搜索核对，找不到标缺失，不编造、不凑数。
+- 不删你已有技能；本地改版不覆盖；不填任何 Key/密码，付费技能只装不配置。
+- 带脚本的审批尽量一次性凑齐；来源不明先停下来问你，不绕风险检查。
+- 与设备不兼容的标跳过并说明原因。
+
+> 5218 个全装是长活，建议先装热门榜那 10 个，再按类慢慢补。装上之后，你的 Muse 也能一个顶一个团队。🚀
+
+---
+
+---
+
+⭐ **觉得有用点个 Star**，新技能、新分类会持续更新到这里。
+
+`#Muse` `#AI助手` `#Agent技能` `#技能清单` `#提示词` `#视频剪辑` `#文案去AI味` `#UI设计` `#自动化` `#开源`
+
+*更新日期：2026-12-14 · 技能总数 5218 · 分类 11 类*
