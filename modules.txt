@@ -1,0 +1,14 @@
+RainHuih/LCAppUpdater
+boshao1996/LC-SanHeYi
+boshao1996/LC-iOSNative
+123huaiyy/LCModHub
+123huaiyy/LCAnimeTheme
+123huaiyy/LCQuickSwitcher
+HHYWYH/LC-Source-Browser
+asac123/lc-update-module
+dompling/LC-SS-widget-export
+oilycn/LCSwitcher
+Kan9e/LCGridLayout
+tqmane/gunshot
+fkun1754/livecontainer-live3d
+Tsuuko/iOS-App-Dylib-Patches
